@@ -31,44 +31,9 @@ try {
     db_connection();
 
 
-app.post("/api/tasks",async(req,res)=>{
-    try {
-        
-        const task = (await Task.create(req.body));
-        res.status(200).json({
-            request: 200,
-            msg: task,
-            status: "task created",
-        })
+const taskroutes=require("./routes/taskroutes")
 
-        }
-
-     catch (error) {
-        res.status(400).json({
-            status: "creation failed "
-        })
-    }
-
-})
-
-
-app.get("/api/tasks", async(req,res)=>{
-    try {
-        const task=await Task.find(req.body);
-        res.status(200).json({
-            request: 200,
-            msg: task,
-            status: "all tasks retrieved "
-        })
-    } catch (error) {
-         res.status(400).json({
-            status: "return failed "
-        })
-    }
-})
-
-
-
+app.use("/api/tasks", taskroutes)
 
 
 
